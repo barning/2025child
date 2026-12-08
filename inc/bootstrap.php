@@ -25,6 +25,7 @@ function child_load_modules(): void {
 		'book-rating.php',
 		'head-footer-injections.php',
 		'human-json.php',
+		'internet-time.php',
 		'media-cover-grid-normalizers.php',
 		'media-cover-grid-dedupe.php',
 		'media-cover-grid.php',

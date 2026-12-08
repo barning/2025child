@@ -34,6 +34,57 @@ return array(
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
 	),
+	'internet-time' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'child/internet-time',
+		'title' => 'Internet-Zeit',
+		'category' => 'widgets',
+		'icon' => 'clock',
+		'description' => 'Zeigt den Veröffentlichungszeitpunkt eines Beitrags in Swatch Internet Time (.beats).',
+		'keywords' => array(
+			'swatch',
+			'beats',
+			'internet time',
+			'uhr',
+			'zeit'
+		),
+		'attributes' => array(
+			'showCentibeats' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType'
+		),
+		'supports' => array(
+			'html' => false,
+			'color' => array(
+				'text' => true,
+				'background' => true
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'textAlign' => true
+			)
+		),
+		'textdomain' => 'child',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
+	),
 	'magic-cards' => array(
 		'apiVersion' => 3,
 		'name' => 'child/magic-cards',

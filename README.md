@@ -46,6 +46,7 @@ A production-focused child theme for **Twenty Twenty-Five** that keeps customiza
 ## Dynamic Blocks Registered
 
 - `child/book-rating`
+- `child/internet-time`
 - `child/magic-cards`
 - `child/media-cover-grid`
 - `child/media-recommendation`
