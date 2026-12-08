@@ -5,7 +5,7 @@
   "title": "Internet-Zeit",
   "category": "widgets",
   "icon": "clock",
-  "description": "Zeigt den Veröffentlichungszeitpunkt eines Beitrags in Swatch Internet Time (.beats).",
+  "description": "Zeigt die Swatch Internet Time (.beats): den Veröffentlichungszeitpunkt eines Beitrags oder die aktuelle Zeit live.",
   "keywords": [
     "swatch",
     "beats",
@@ -14,6 +14,14 @@
     "zeit"
   ],
   "attributes": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "post",
+        "live"
+      ],
+      "default": "post"
+    },
     "showCentibeats": {
       "type": "boolean",
       "default": false
@@ -47,5 +55,6 @@
   },
   "textdomain": "child",
   "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
   "style": "file:./style-index.css"
 }

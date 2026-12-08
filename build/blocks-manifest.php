@@ -41,7 +41,7 @@ return array(
 		'title' => 'Internet-Zeit',
 		'category' => 'widgets',
 		'icon' => 'clock',
-		'description' => 'Zeigt den Veröffentlichungszeitpunkt eines Beitrags in Swatch Internet Time (.beats).',
+		'description' => 'Zeigt die Swatch Internet Time (.beats): den Veröffentlichungszeitpunkt eines Beitrags oder die aktuelle Zeit live.',
 		'keywords' => array(
 			'swatch',
 			'beats',
@@ -50,6 +50,14 @@ return array(
 			'zeit'
 		),
 		'attributes' => array(
+			'mode' => array(
+				'type' => 'string',
+				'enum' => array(
+					'post',
+					'live'
+				),
+				'default' => 'post'
+			),
 			'showCentibeats' => array(
 				'type' => 'boolean',
 				'default' => false
@@ -83,6 +91,7 @@ return array(
 		),
 		'textdomain' => 'child',
 		'editorScript' => 'file:./index.js',
+		'viewScript' => 'file:./view.js',
 		'style' => 'file:./style-index.css'
 	),
 	'magic-cards' => array(
