@@ -51,13 +51,27 @@ final class InternetTimeTest extends TestCase {
 		$block = (object) array( 'context' => array( 'postId' => 7 ) );
 		$html  = ( self::$render )( array( 'label' => 'Gepostet um' ), '', $block );
 
+		self::assertStringContainsString( 'data-mode="post"', $html );
 		self::assertStringContainsString( '>@541</time>', $html );
 		self::assertStringContainsString( 'datetime="2026-12-08T12:00:00+00:00"', $html );
 		self::assertStringContainsString( '<span class="child-internet-time__label">Gepostet um</span>', $html );
+		self::assertStringNotContainsString( 'role="timer"', $html );
 	}
 
 	public function test_post_mode_without_post_renders_nothing(): void {
 		$GLOBALS['child_test_post_id'] = 0;
 		self::assertSame( '', ( self::$render )( array(), '', (object) array( 'context' => array() ) ) );
+	}
+
+	public function test_live_mode_renders_timer_and_is_hidden_in_feeds(): void {
+		$html = ( self::$render )( array( 'mode' => 'live', 'showCentibeats' => true ), '', null );
+
+		self::assertStringContainsString( 'data-mode="live"', $html );
+		self::assertStringContainsString( 'data-centibeats="1"', $html );
+		self::assertStringContainsString( 'role="timer"', $html );
+		self::assertMatchesRegularExpression( '/>@\d{3}\.\d{2}<\/time>/', $html );
+
+		$GLOBALS['child_test_is_feed'] = true;
+		self::assertSame( '', ( self::$render )( array( 'mode' => 'live' ), '', null ) );
 	}
 }
