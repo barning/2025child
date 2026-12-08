@@ -6,8 +6,8 @@
     "node": ">=24.0.0 <25"
   },
   "scripts": {
-    "build": "wp-scripts build --webpack-src-dir=blocks",
-    "start": "wp-scripts start --webpack-src-dir=blocks",
+    "build": "wp-scripts build --webpack-src-dir=blocks --blocks-manifest",
+    "start": "wp-scripts start --webpack-src-dir=blocks --blocks-manifest",
     "check:php": "find . -path './node_modules' -prune -o -path './vendor' -prune -o -path './build' -prune -o -path './dist' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l",
     "check:json": "node scripts/validate-project.js --source",
     "check:build": "node scripts/validate-project.js --built",

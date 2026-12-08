@@ -6,116 +6,80 @@
  */
 
 /**
- * Get dynamic blocks owned by the child theme.
+ * Attach the child theme's render callback to one of its blocks.
  *
- * @return array<string, array{block_name:string, render_file:string,build_dir:string}>
+ * Each `blocks/<slug>/render.php` returns a callable. Block metadata cannot
+ * reference a callable, so it is added while the block type registers.
+ *
+ * @param array<string, mixed> $args       Block type arguments.
+ * @param string               $block_name Block name.
+ * @return array<string, mixed>
  */
-function child_get_dynamic_blocks(): array {
-	$theme_dir      = get_stylesheet_directory();
-	$dynamic_blocks = [];
-	$manifests      = glob( $theme_dir . '/build/*/block.json' );
-
-	if ( ! is_array( $manifests ) ) {
-		return [];
+function child_add_dynamic_block_render_callback( array $args, string $block_name ): array {
+	if ( ! str_starts_with( $block_name, 'child/' ) || isset( $args['render_callback'] ) ) {
+		return $args;
 	}
 
-	sort( $manifests );
-
-	foreach ( $manifests as $manifest ) {
-		if ( ! is_readable( $manifest ) ) {
-			continue;
-		}
-
-		$slug        = basename( dirname( $manifest ) );
-		$build_dir   = dirname( $manifest );
-		$render_file = 'blocks/' . $slug . '/render.php';
-		$metadata    = json_decode( (string) file_get_contents( $manifest ), true );
-
-		if (
-			! preg_match( '/^[a-z0-9-]+$/', $slug )
-			|| ! is_array( $metadata )
-			|| ( $metadata['name'] ?? '' ) !== 'child/' . $slug
-			|| ! is_readable( $theme_dir . '/' . $render_file )
-		) {
-			continue;
-		}
-
-		$dynamic_blocks[ $slug ] = [
-			'block_name'  => 'child/' . $slug,
-			'render_file' => $render_file,
-			'build_dir'   => $build_dir,
-		];
+	$slug = substr( $block_name, strlen( 'child/' ) );
+	if ( ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+		return $args;
 	}
 
-	return $dynamic_blocks;
+	$render_file = get_stylesheet_directory() . '/blocks/' . $slug . '/render.php';
+	if ( ! is_readable( $render_file ) ) {
+		return $args;
+	}
+
+	$render_callback = require $render_file;
+	if ( is_callable( $render_callback ) ) {
+		$args['render_callback'] = $render_callback;
+	}
+
+	return $args;
 }
 
 /**
- * Register dynamic blocks and block-bound styles.
+ * Register the child theme's blocks from the build manifest.
+ *
+ * `npm run build` writes `build/blocks-manifest.php`, so WordPress reads one
+ * PHP array instead of parsing every block.json on each request. Block styles
+ * and editor styles come from block.json (`style`, `editorStyle`), which
+ * WordPress loads in the editor iframe and on the front end.
  */
 function child_register_dynamic_blocks(): void {
-	$theme_dir = get_stylesheet_directory();
-	$registry  = WP_Block_Type_Registry::get_instance();
+	$build_dir = get_stylesheet_directory() . '/build';
+	$manifest  = $build_dir . '/blocks-manifest.php';
 
-	foreach ( child_get_dynamic_blocks() as $slug => $config ) {
-		if ( $registry->is_registered( $config['block_name'] ) ) {
-			continue;
-		}
-
-		$render_callback = require $theme_dir . '/' . $config['render_file'];
-		if ( ! is_callable( $render_callback ) ) {
-			continue;
-		}
-
-		register_block_type(
-			$config['build_dir'],
-			[
-				'render_callback' => $render_callback,
-			]
-		);
+	if ( ! is_readable( $manifest ) ) {
+		return;
 	}
+
+	add_filter( 'register_block_type_args', 'child_add_dynamic_block_render_callback', 10, 2 );
+
+	if ( function_exists( 'wp_register_block_types_from_metadata_collection' ) ) {
+		wp_register_block_types_from_metadata_collection( $build_dir, $manifest );
+	} else {
+		// WordPress 6.7: register the collection, then each block from it.
+		wp_register_block_metadata_collection( $build_dir, $manifest );
+
+		$blocks = require $manifest;
+		foreach ( array_keys( is_array( $blocks ) ? $blocks : [] ) as $slug ) {
+			register_block_type_from_metadata( $build_dir . '/' . $slug );
+		}
+	}
+
+	remove_filter( 'register_block_type_args', 'child_add_dynamic_block_render_callback', 10 );
 }
 add_action( 'init', 'child_register_dynamic_blocks' );
 
 /**
- * Ensure theme and block styles are available in the editor for accurate previews.
+ * Ensure theme styles are available in the editor for accurate previews.
  */
 function child_setup_editor_styles(): void {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'child_setup_editor_styles' );
-
-/**
- * Enqueue dynamic block styles inside the block editor so previews match the frontend.
- */
-function child_enqueue_dynamic_block_styles_in_editor(): void {
-	$theme_dir = get_stylesheet_directory();
-	$theme_uri = get_stylesheet_directory_uri();
-
-	foreach ( array_keys( child_get_dynamic_blocks() ) as $slug ) {
-		$editor_css = $theme_dir . '/build/' . $slug . '/index.css';
-		if ( file_exists( $editor_css ) ) {
-			wp_enqueue_style(
-				'child-' . $slug . '-editor',
-				$theme_uri . '/build/' . $slug . '/index.css',
-				[],
-				filemtime( $editor_css )
-			);
-		}
-
-		$frontend_css = $theme_dir . '/build/' . $slug . '/style-index.css';
-		if ( file_exists( $frontend_css ) ) {
-			wp_enqueue_style(
-				'child-' . $slug . '-style-editor',
-				$theme_uri . '/build/' . $slug . '/style-index.css',
-				[],
-				filemtime( $frontend_css )
-			);
-		}
-	}
-}
-add_action( 'enqueue_block_editor_assets', 'child_enqueue_dynamic_block_styles_in_editor', 20 );
 
 /**
  * Localize data to a block's editor script handle (iframe-safe).
