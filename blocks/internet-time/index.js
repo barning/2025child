@@ -1,13 +1,52 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
+import {
+	PanelBody,
+	SelectControl,
+	TextControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import metadata from './block.json';
-import { formatBeats } from './beats';
+import { formatBeats, msUntilNextTick } from './beats';
 import './style.css';
+
+/**
+ * Current time, re-rendered whenever the shown Internet Time changes.
+ *
+ * @param {boolean} enabled        Whether to tick.
+ * @param {boolean} showCentibeats Tick every centibeat instead of every beat.
+ * @return {number} Unix time in milliseconds.
+ */
+function useNow( enabled, showCentibeats ) {
+	const [ now, setNow ] = useState( () => Date.now() );
+
+	useEffect( () => {
+		if ( ! enabled ) {
+			return undefined;
+		}
+
+		let timer;
+		const schedule = () => {
+			timer = setTimeout(
+				() => {
+					setNow( Date.now() );
+					schedule();
+				},
+				msUntilNextTick( Date.now(), showCentibeats ) + 5
+			);
+		};
+
+		setNow( Date.now() );
+		schedule();
+		return () => clearTimeout( timer );
+	}, [ enabled, showCentibeats ] );
+
+	return now;
+}
 
 /**
  * Parse a REST `date_gmt` value (no timezone suffix) as UTC.
@@ -27,12 +66,13 @@ function parseGmt( value ) {
 }
 
 function Edit( { attributes, setAttributes, context } ) {
-	const { showCentibeats, label } = attributes;
+	const { mode, showCentibeats, label } = attributes;
 	const { postId, postType } = context;
+	const isLive = mode === 'live';
 
 	const publishedAt = useSelect(
 		( select ) => {
-			if ( ! postId || ! postType ) {
+			if ( isLive || ! postId || ! postType ) {
 				return null;
 			}
 
@@ -43,22 +83,21 @@ function Edit( { attributes, setAttributes, context } ) {
 			);
 			return parseGmt( record?.date_gmt );
 		},
-		[ postId, postType ]
+		[ isLive, postId, postType ]
 	);
 
-	// Preview fallback for templates and unpublished drafts.
-	const [ now ] = useState( () => Date.now() );
-	const timestamp = publishedAt ?? now;
+	const now = useNow( isLive || ! publishedAt, showCentibeats );
+	const timestamp = isLive || ! publishedAt ? now : publishedAt;
 	const labelText = typeof label === 'string' ? label.trim() : '';
 	const blockProps = useBlockProps();
 
 	let help = '';
-	if ( ! postId ) {
+	if ( ! isLive && ! postId ) {
 		help = __(
 			'Vorschau mit der aktuellen Zeit. Im Beitrag oder in einer Abfrageschleife erscheint der Veröffentlichungszeitpunkt.',
 			'child'
 		);
-	} else if ( ! publishedAt ) {
+	} else if ( ! isLive && ! publishedAt ) {
 		help = __(
 			'Der Beitrag ist noch nicht veröffentlicht. Die Vorschau zeigt die aktuelle Zeit.',
 			'child'
@@ -70,6 +109,24 @@ function Edit( { attributes, setAttributes, context } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Einstellungen', 'child' ) }>
 					{ help && <p>{ help }</p> }
+					<SelectControl
+						label={ __( 'Anzeige', 'child' ) }
+						value={ mode }
+						options={ [
+							{
+								label: __( 'Veröffentlichungszeit', 'child' ),
+								value: 'post',
+							},
+							{
+								label: __( 'Aktuelle Zeit (live)', 'child' ),
+								value: 'live',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { mode: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
 					<ToggleControl
 						label={ __( 'Centibeats anzeigen', 'child' ) }
 						help={ __(
