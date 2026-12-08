@@ -52,11 +52,11 @@
 	display: block;
 	color: var(--wp--preset--color--contrast);
 	text-decoration: none;
-	transition: color 0.2s ease, transform 0.15s ease;
+	transition: transform 0.15s ease;
 }
 
-.child-popular-card__link:hover {
-	color: var(--wp--preset--color--primary);
+.child-popular-card__link:hover,
+.child-popular-card__link:focus-visible {
 	text-decoration: underline;
 }
 
