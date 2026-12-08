@@ -1,5 +1,5 @@
 .wp-block-child-pixelfed-feed {
-	margin: clamp(1.5rem, 4vw, 3rem) 0;
+	margin: var(--wp--custom--spacing--block-margin) 0;
 	container-type: inline-size;
 }
 
@@ -12,7 +12,7 @@
 
 .child-pixelfed-feed-item {
 	display: block;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	overflow: hidden;
 	background: #fff;
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);

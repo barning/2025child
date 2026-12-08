@@ -1,5 +1,5 @@
 .wp-block-child-book-rating {
-	margin: clamp(1.5rem, 4vw, 3rem) 0;
+	margin: var(--wp--custom--spacing--block-margin) 0;
 }
 
 .child-book-card {
@@ -13,7 +13,7 @@
 	position: relative;
 	width: min(100%, clamp(160px, 65vw, 280px));
 	max-width: 100%;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	background: #fff;
 	display: flex;
 	justify-content: center;
@@ -23,7 +23,7 @@
 	width: 100%;
 	max-width: 100%;
 	height: auto;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	display: block;
 	outline: 1px solid rgba(0, 0, 0, 0.1);
 	transform: scale(0.96);
@@ -38,7 +38,7 @@
 	display: block;
 	width: 100%;
 	max-width: 100%;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	outline-offset: 4px;
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -66,7 +66,7 @@
 .child-book-card__placeholder {
 	width: 100%;
 	aspect-ratio: 2 / 3;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	background: repeating-linear-gradient(135deg, rgba(220, 211, 196, 0.55), rgba(220, 211, 196, 0.55) 12px, rgba(255, 255, 255, 0.55) 12px, rgba(255, 255, 255, 0.55) 24px);
 	box-shadow:
 		0 8px 24px rgba(0, 0, 0, 0.15),

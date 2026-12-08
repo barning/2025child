@@ -17,7 +17,7 @@
 .child-media-cover-grid__filter-list {
 	background: #dfe2e5;
 	border: 1px solid color-mix(in srgb, currentcolor 12%, transparent);
-	border-radius: 999px;
+	border-radius: var(--wp--custom--radius--pill);
 	box-shadow:
 		inset 0 0 0 1px color-mix(in srgb, #fff 38%, transparent),
 		0 14px 32px rgba(15, 23, 42, 0.08);
@@ -50,7 +50,7 @@
 .child-media-cover-grid__filter {
 	background: transparent;
 	border: 0;
-	border-radius: 999px;
+	border-radius: var(--wp--custom--radius--pill);
 	color: color-mix(in srgb, currentcolor 82%, transparent);
 	cursor: pointer;
 	font: inherit;
@@ -114,7 +114,7 @@
 .child-media-cover-grid__year::before,
 .child-media-cover-grid__year::after {
 	background: color-mix(in srgb, currentcolor 12%, transparent);
-	border-radius: 999px;
+	border-radius: var(--wp--custom--radius--pill);
 	content: "";
 	flex: 1;
 	height: 1px;
@@ -133,7 +133,7 @@
 }
 
 .child-media-cover-grid__item:is(a):focus-visible {
-	border-radius: 18px;
+	border-radius: var(--wp--custom--radius--x-large);
 	outline: 2px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 40%, transparent);
 	outline-offset: 4px;
 }
@@ -142,7 +142,7 @@
 	align-items: center;
 	aspect-ratio: 2 / 3;
 	background: color-mix(in srgb, currentcolor 8%, transparent);
-	border-radius: 18px;
+	border-radius: var(--wp--custom--radius--x-large);
 	box-shadow: 0 12px 28px color-mix(in srgb, currentcolor 10%, transparent);
 	display: flex;
 	justify-content: center;
@@ -200,7 +200,7 @@
 .child-media-cover-grid__item--music .child-media-cover-grid__artwork {
 	aspect-ratio: 1 / 1;
 	background: transparent;
-	border-radius: 6px;
+	border-radius: var(--wp--custom--radius--small);
 	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
 	height: auto;
 	object-fit: contain;
@@ -235,7 +235,7 @@
 
 .child-media-cover-grid__item--music .child-media-cover-grid__placeholder {
 	aspect-ratio: 1 / 1;
-	border-radius: 6px;
+	border-radius: var(--wp--custom--radius--small);
 	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 	height: auto;
 	outline: 1px solid var(--child-media-cover-grid-image-outline);

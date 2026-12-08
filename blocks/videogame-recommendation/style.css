@@ -4,7 +4,7 @@
  */
 
 .wp-block-child-videogame-recommendation {
-	margin: clamp(1.5rem, 4vw, 3rem) auto;
+	margin: var(--wp--custom--spacing--block-margin) auto;
 	display: flex;
 	justify-content: center;
 }
@@ -121,7 +121,7 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: var(--child-game-chip-text, #fff);
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	text-transform: uppercase;
 	letter-spacing: 0.02em;
 	line-height: 1.2;
