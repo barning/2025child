@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "child/internet-time",
+  "title": "Internet-Zeit",
+  "category": "widgets",
+  "icon": "clock",
+  "description": "Zeigt den Veröffentlichungszeitpunkt eines Beitrags in Swatch Internet Time (.beats).",
+  "keywords": [ "swatch", "beats", "internet time", "uhr", "zeit" ],
+  "attributes": {
+    "showCentibeats": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "usesContext": [ "postId", "postType" ],
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "textAlign": true
+    }
+  },
+  "textdomain": "child",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}
