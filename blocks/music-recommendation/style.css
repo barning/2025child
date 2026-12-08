@@ -1,5 +1,5 @@
 .wp-block-child-music-recommendation {
-	margin: clamp(1.5rem, 4vw, 3rem) 0;
+	margin: var(--wp--custom--spacing--block-margin) 0;
 }
 
 .child-music-card {
@@ -13,7 +13,7 @@
 	position: relative;
 	width: min(100%, clamp(160px, 65vw, 280px));
 	max-width: 100%;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	background: #fff;
 	display: flex;
 	justify-content: center;
@@ -26,7 +26,7 @@
 	height: auto;
 	aspect-ratio: 1;
 	object-fit: cover;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	display: block;
 	outline: 1px solid rgba(0, 0, 0, 0.1);
 	outline-offset: -1px;
@@ -38,7 +38,7 @@
 .child-music-card__placeholder {
 	width: 100%;
 	aspect-ratio: 1;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	background: repeating-linear-gradient(135deg, rgba(220, 211, 196, 0.55), rgba(220, 211, 196, 0.55) 12px, rgba(255, 255, 255, 0.55) 12px, rgba(255, 255, 255, 0.55) 24px);
 	box-shadow:
 		0 8px 24px rgba(0, 0, 0, 0.15),
@@ -59,7 +59,7 @@
 	margin: 0;
 	padding: 0;
 	border: 0;
-	border-radius: 10px;
+	border-radius: var(--wp--custom--radius--medium);
 	background: transparent;
 	color: #fff;
 	opacity: 0;
@@ -89,7 +89,7 @@
 	box-sizing: border-box;
 	place-items: center;
 	border: 2px solid currentcolor;
-	border-radius: 999px;
+	border-radius: var(--wp--custom--radius--pill);
 	background: rgba(12, 12, 12, 0.58);
 	box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.2);
 	transform: scale(0.88);
