@@ -8,12 +8,13 @@ Template: twentytwentyfive
 Requires at least: 6.7
 Requires PHP: 8.3
 Version: 1.9.0
+Text Domain: child
 */
 
 .child-note-stream-parent {
-	color: var(--wp--preset--color--accent-4, #686868);
-	font-size: 0.8em;
-	margin-block: 0.5rem 1rem;
+	color: var(--wp--custom--color--muted);
+	font-size: var(--wp--custom--font-size--meta);
+	margin-block: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
 }
 
 .child-note-stream-parent a {
@@ -31,7 +32,7 @@ Version: 1.9.0
 }
 
 .is-clickable {
-	transition: box-shadow 0.2s, translate 0.2s;
+	transition: box-shadow var(--wp--custom--transition--duration), translate var(--wp--custom--transition--duration);
 }
 
 .is-clickable:hover {

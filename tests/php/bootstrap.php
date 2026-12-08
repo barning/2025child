@@ -584,6 +584,26 @@ if ( ! function_exists( 'get_post_status' ) ) {
 	}
 }
 
+$GLOBALS['child_test_theme_mods'] = array();
+
+if ( ! function_exists( 'get_theme_mod' ) ) {
+	function get_theme_mod( string $name, $default = false ) {
+		return $GLOBALS['child_test_theme_mods'][ $name ] ?? $default;
+	}
+}
+
+if ( ! function_exists( 'remove_theme_mod' ) ) {
+	function remove_theme_mod( string $name ): void {
+		unset( $GLOBALS['child_test_theme_mods'][ $name ] );
+	}
+}
+
+if ( ! function_exists( 'esc_html__' ) ) {
+	function esc_html__( string $text ): string {
+		return $text;
+	}
+}
+
 require_once dirname( __DIR__, 2 ) . '/inc/internet-time.php';
 require_once dirname( __DIR__, 2 ) . '/inc/notes.php';
 require_once dirname( __DIR__, 2 ) . '/inc/note-threads.php';
@@ -593,3 +613,4 @@ require_once dirname( __DIR__, 2 ) . '/inc/post-likes.php';
 require_once dirname( __DIR__, 2 ) . '/inc/rss-block-fallbacks.php';
 require_once dirname( __DIR__, 2 ) . '/inc/provider-http.php';
 require_once dirname( __DIR__, 2 ) . '/inc/visual-link-preview-async.php';
+require_once dirname( __DIR__, 2 ) . '/inc/head-footer-injections.php';

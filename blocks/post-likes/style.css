@@ -23,7 +23,7 @@
 	align-items: center;
 	background: var(--child-post-likes-bg, #14060f);
 	border: 1px solid var(--child-post-likes-border, #4f1630);
-	border-radius: 999px;
+	border-radius: var(--wp--custom--radius--pill);
 	color: var(--child-post-likes-text, #ff5a8b);
 	display: inline-flex;
 	font-size: 1em;

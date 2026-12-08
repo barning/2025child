@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"shadow": {
+			"presets": [
+				{
+					"name": "Card",
+					"slug": "card",
+					"shadow": "inset 0 0 0 1px color-mix(in srgb, currentcolor 10%, transparent), 0 14px 32px color-mix(in srgb, currentcolor 8%, transparent)"
+				}
+			]
+		},
+		"custom": {
+			"color": {
+				"muted": "var(--wp--preset--color--accent-4)",
+				"border": "color-mix(in srgb, currentcolor 10%, transparent)",
+				"line": "color-mix(in srgb, currentcolor 22%, transparent)"
+			},
+			"fontSize": {
+				"meta": "0.8125em"
+			},
+			"radius": {
+				"small": "6px",
+				"medium": "10px",
+				"large": "12px",
+				"x-large": "18px",
+				"pill": "999px"
+			},
+			"spacing": {
+				"block-margin": "clamp(1.5rem, 4vw, 3rem)"
+			},
+			"transition": {
+				"duration": "0.2s"
+			}
+		}
+	}
+}
