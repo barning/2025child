@@ -25,3 +25,12 @@ test( 'ignores daylight saving time and local timezones', async () => {
 	// Summer in Central Europe: still UTC+1, not UTC+2.
 	assert.equal( formatBeats( Date.UTC( 2026, 6, 1, 11, 0, 0 ) ), '@500' );
 } );
+
+test( 'schedules the next tick on the beat boundary', async () => {
+	const { msUntilNextTick } = await loadBeats();
+	const midnightBmt = Date.UTC( 2026, 11, 7, 23, 0, 0 );
+
+	assert.equal( msUntilNextTick( midnightBmt ), 86400 );
+	assert.equal( msUntilNextTick( midnightBmt + 400 ), 86000 );
+	assert.equal( msUntilNextTick( midnightBmt + 400, true ), 464 );
+} );
