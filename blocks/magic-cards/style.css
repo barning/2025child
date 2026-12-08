@@ -1,5 +1,5 @@
 .wp-block-child-magic-cards {
-	margin: clamp(1.5rem, 4vw, 3rem) 0;
+	margin: var(--wp--custom--spacing--block-margin) 0;
 }
 
 /* Moxfield Embed Styles */
@@ -14,7 +14,7 @@
 	min-height: 500px;
 	height: 600px;
 	border: none;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 	background: #fff;
 }
@@ -29,7 +29,7 @@
 
 .child-magic-card__media {
 	width: clamp(220px, 70vw, 340px);
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	background: #fff;
 	display: flex;
 	justify-content: center;
@@ -45,14 +45,14 @@
 .child-magic-card__image {
 	width: 100%;
 	height: auto;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	display: block;
 }
 
 .child-magic-card__placeholder {
 	width: 100%;
 	aspect-ratio: 5 / 7;
-	border-radius: 12px;
+	border-radius: var(--wp--custom--radius--large);
 	background: repeating-linear-gradient(135deg, rgba(220, 211, 196, 0.55), rgba(220, 211, 196, 0.55) 12px, rgba(255, 255, 255, 0.55) 12px, rgba(255, 255, 255, 0.55) 24px);
 	display: flex;
 	align-items: center;

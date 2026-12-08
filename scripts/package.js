@@ -124,6 +124,10 @@ async function main() {
 		path.join( outDir, 'style.css' )
 	);
 	await safeCopy(
+		path.join( root, 'theme.json' ),
+		path.join( outDir, 'theme.json' )
+	);
+	await safeCopy(
 		path.join( root, 'functions.php' ),
 		path.join( outDir, 'functions.php' )
 	);
