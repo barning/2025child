@@ -15,13 +15,6 @@ if ( ! class_exists( 'WP_Block_Template' ) ) {
 	}
 }
 
-if ( ! function_exists( 'get_block_wrapper_attributes' ) ) {
-	function get_block_wrapper_attributes( array $extra = array() ): string {
-		unset( $extra );
-		return 'class="wp-block-child-color-scheme-toggle"';
-	}
-}
-
 final class DarkModeTest extends TestCase {
 	private static function template_part( string $area ): WP_Block_Template {
 		$template       = new WP_Block_Template();
