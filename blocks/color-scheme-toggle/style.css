@@ -1,0 +1,68 @@
+.wp-block-child-color-scheme-toggle {
+	display: flex;
+	align-items: center;
+}
+
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--radius--pill);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color var(--wp--custom--transition--duration);
+}
+
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button[hidden] {
+	display: none;
+}
+
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button:hover,
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button:focus-visible {
+	background-color: var(--wp--custom--color--border);
+}
+
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button:disabled {
+	cursor: default;
+}
+
+/* Light page: show the moon (switch to dark). Dark page: show the sun. */
+.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__icon--sun {
+	display: none;
+}
+
+:root[data-color-scheme="dark"] .wp-block-child-color-scheme-toggle .child-color-scheme-toggle__icon--sun {
+	display: block;
+}
+
+:root[data-color-scheme="dark"] .wp-block-child-color-scheme-toggle .child-color-scheme-toggle__icon--moon {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	:root:not([data-color-scheme="light"]) .wp-block-child-color-scheme-toggle .child-color-scheme-toggle__icon--sun {
+		display: block;
+	}
+
+	:root:not([data-color-scheme="light"]) .wp-block-child-color-scheme-toggle .child-color-scheme-toggle__icon--moon {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-child-color-scheme-toggle .child-color-scheme-toggle__button {
+		transition: none;
+	}
+}

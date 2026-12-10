@@ -46,6 +46,7 @@ A production-focused child theme for **Twenty Twenty-Five** that keeps customiza
 ## Dynamic Blocks Registered
 
 - `child/book-rating`
+- `child/color-scheme-toggle`
 - `child/internet-time`
 - `child/magic-cards`
 - `child/media-cover-grid`
@@ -74,6 +75,16 @@ When adding or changing a dynamic block, mirror the existing examples in `blocks
 - Expose render-time behavior through stable, public `child_*` functions instead of anonymous helper logic that other blocks cannot reuse. For example, `blocks/media-cover-grid/render.php` calls the public helpers from `inc/media-cover-grid.php`, while `blocks/post-likes/render.php` reads counts through the post-likes helper API.
 - Localize editor data from `inc/blocks.php` with `child_localize_block_editor_script( $block_name, $object_name, $data )` on `enqueue_block_editor_assets`, as `inc/media-recommendation.php` does for the Media Recommendation editor AJAX URL and nonce.
 - Name cache keys with a `child_{slug}_{purpose}_v{n}` convention, define them as constants in the owning `inc/{slug}.php`, and bump the version when the cached shape changes. Invalidate through explicit `child_flush_{slug}_cache()` helpers on all relevant write hooks, following `inc/media-cover-grid.php`; modules with write paths such as `inc/post-likes.php` should clear any future cached counts or aggregates immediately after inserts/deletes so REST responses and render callbacks stay consistent.
+
+## Dark Mode
+
+The site follows the visitor's system setting (`prefers-color-scheme`). The `child/color-scheme-toggle` block lets them override it; the choice is kept in `localStorage` and dropped again when it matches the system setting.
+
+- Dark colours live in `theme.json` under `settings.custom.dark` and replace the palette presets (`base`, `contrast`, `accent-1` to `accent-5`) in `assets/css/dark-mode.css`, so anything using preset colours adapts. Hard-coded colours in post content or global styles do not.
+- Photos, videos, embeds and cover backgrounds are toned down with `settings.custom.dark.media.filter` and return to full brightness on hover or focus. Add the class `child-no-dim` to a block to opt out; SVGs, emoji, the site logo and social icons are never dimmed.
+- The toggle is inserted after the header navigation through the Block Hooks API (header template part or header pattern). Move or remove it in the Site Editor, or turn auto-insertion off with the `child_dark_mode_auto_insert_toggle` filter.
+- Video block style **Avatar**: rounds and dims a video with a light background in dark mode. Upload a dark version named like the original plus `-dark` (`avatar.mp4` → `avatar-dark.mp4` or `.webm`) and it plays instead while the page is dark. The `child_dark_mode_dark_video_url` filter can supply another URL.
+- `inc/dark-mode.php` prints a small inline script at the top of `<head>` that applies the stored choice before the first paint and exposes `window.childColorScheme` (`get()`, `set()`, and a `childcolorscheme` event on `<html>`).
 
 ## API-Backed Features
 

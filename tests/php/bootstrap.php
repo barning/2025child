@@ -604,6 +604,17 @@ if ( ! function_exists( 'esc_html__' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_block_wrapper_attributes' ) ) {
+	function get_block_wrapper_attributes( array $extra = array() ): string {
+		$html = 'class="wp-block-child-test"';
+		foreach ( $extra as $name => $value ) {
+			$html .= sprintf( ' %s="%s"', $name, esc_attr( (string) $value ) );
+		}
+
+		return $html;
+	}
+}
+
 require_once dirname( __DIR__, 2 ) . '/inc/internet-time.php';
 require_once dirname( __DIR__, 2 ) . '/inc/notes.php';
 require_once dirname( __DIR__, 2 ) . '/inc/note-threads.php';
@@ -614,3 +625,4 @@ require_once dirname( __DIR__, 2 ) . '/inc/rss-block-fallbacks.php';
 require_once dirname( __DIR__, 2 ) . '/inc/provider-http.php';
 require_once dirname( __DIR__, 2 ) . '/inc/visual-link-preview-async.php';
 require_once dirname( __DIR__, 2 ) . '/inc/head-footer-injections.php';
+require_once dirname( __DIR__, 2 ) . '/inc/dark-mode.php';
