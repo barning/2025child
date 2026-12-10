@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "child/color-scheme-toggle",
+  "title": "Hell/Dunkel-Umschalter",
+  "category": "widgets",
+  "icon": "lightbulb",
+  "description": "Schaltet zwischen hellem und dunklem Design um. Ohne Auswahl folgt die Seite der Systemeinstellung.",
+  "keywords": [ "dark mode", "dunkel", "hell", "farbschema", "nacht" ],
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "color": {
+      "text": true,
+      "background": false
+    },
+    "spacing": {
+      "margin": true
+    }
+  },
+  "textdomain": "child",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css"
+}
