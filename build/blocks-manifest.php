@@ -302,7 +302,7 @@ return array(
 		'title' => 'Pixelfed-Feed',
 		'category' => 'widgets',
 		'icon' => 'format-gallery',
-		'description' => 'Zeigt die neuesten Bilder aus einem Pixelfed-RSS-Feed.',
+		'description' => 'Zeigt die neuesten Bilder aus einem Pixelfed-Feed.',
 		'supports' => array(
 			'html' => false
 		),
@@ -318,7 +318,6 @@ return array(
 		),
 		'textdomain' => 'child',
 		'editorScript' => 'file:./index.js',
-		'viewScript' => 'file:./view.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
 	),

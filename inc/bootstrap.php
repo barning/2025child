@@ -34,6 +34,7 @@ function child_load_modules(): void {
 		'notes.php',
 		'note-threads.php',
 		'note-stream.php',
+		'pixelfed-feed.php',
 		'post-likes.php',
 		'rss-block-fallbacks.php',
 		'rss-feed-footer.php',
