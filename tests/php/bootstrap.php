@@ -612,5 +612,6 @@ require_once dirname( __DIR__, 2 ) . '/inc/media-cover-grid-normalizers.php';
 require_once dirname( __DIR__, 2 ) . '/inc/post-likes.php';
 require_once dirname( __DIR__, 2 ) . '/inc/rss-block-fallbacks.php';
 require_once dirname( __DIR__, 2 ) . '/inc/provider-http.php';
+require_once dirname( __DIR__, 2 ) . '/inc/pixelfed-feed.php';
 require_once dirname( __DIR__, 2 ) . '/inc/visual-link-preview-async.php';
 require_once dirname( __DIR__, 2 ) . '/inc/head-footer-injections.php';
