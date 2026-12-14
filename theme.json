@@ -32,6 +32,21 @@
 			},
 			"transition": {
 				"duration": "0.2s"
+			},
+			"dark": {
+				"color": {
+					"base": "#1B1B1B",
+					"contrast": "#ECECEC",
+					"accent-1": "#786D0A",
+					"accent-2": "#442369",
+					"accent-3": "#C9C2F2",
+					"accent-4": "#A6A6A6",
+					"accent-5": "#262626"
+				},
+				"media": {
+					"filter": "brightness(0.8) contrast(1.1)",
+					"avatarFilter": "brightness(0.78) contrast(1.05)"
+				}
 			}
 		}
 	}

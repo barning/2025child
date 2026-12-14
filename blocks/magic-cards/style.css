@@ -30,7 +30,7 @@
 .child-magic-card__media {
 	width: clamp(220px, 70vw, 340px);
 	border-radius: var(--wp--custom--radius--large);
-	background: #fff;
+	background: var(--wp--preset--color--base, #fff);
 	display: flex;
 	justify-content: center;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
