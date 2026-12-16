@@ -1,0 +1,27 @@
+.wp-block-child-syndication-links,
+.child-syndication-links.is-placeholder {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25em 0.75em;
+	font-size: var(--wp--custom--font-size--meta, 0.8125em);
+	color: var(--wp--custom--color--muted, currentcolor);
+}
+
+.child-syndication-links__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.child-syndication-links__list li:not(:last-child)::after {
+	content: "·";
+	margin-left: 0.5em;
+}
+
+.child-syndication-links.is-placeholder .child-syndication-links__list span {
+	opacity: 0.6;
+}

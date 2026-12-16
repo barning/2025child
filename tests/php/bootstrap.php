@@ -446,6 +446,12 @@ if ( ! function_exists( 'get_the_content' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_http_validate_url' ) ) {
+	function wp_http_validate_url( string $url ) {
+		return 1 === preg_match( '#^https?://[^/\s]+#', $url ) ? $url : false;
+	}
+}
+
 if ( ! function_exists( 'get_post_meta' ) ) {
 	function get_post_meta( int $post_id, string $key = '', bool $single = false ) {
 		if ( '' === $key ) {
@@ -615,3 +621,4 @@ require_once dirname( __DIR__, 2 ) . '/inc/provider-http.php';
 require_once dirname( __DIR__, 2 ) . '/inc/pixelfed-feed.php';
 require_once dirname( __DIR__, 2 ) . '/inc/visual-link-preview-async.php';
 require_once dirname( __DIR__, 2 ) . '/inc/head-footer-injections.php';
+require_once dirname( __DIR__, 2 ) . '/inc/syndication-links.php';
