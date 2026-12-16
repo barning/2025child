@@ -38,6 +38,7 @@ function child_load_modules(): void {
 		'post-likes.php',
 		'rss-block-fallbacks.php',
 		'rss-feed-footer.php',
+		'syndication-links.php',
 		'videogame-recommendation.php',
 		'visual-link-preview-async.php',
 		'blocks.php',

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "child/syndication-links",
+  "title": "Auch auf",
+  "category": "theme",
+  "icon": "share",
+  "description": "Links zu den Kopien dieses Beitrags auf anderen Netzwerken (Threads, LinkedIn, Bluesky …).",
+  "keywords": [ "posse", "syndication", "teilen", "threads", "bluesky", "linkedin" ],
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Auch auf"
+    }
+  },
+  "usesContext": [ "postId", "postType" ],
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "textdomain": "child",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}
