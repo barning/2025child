@@ -161,13 +161,15 @@ function child_normalize_media_cover_grid_videogame_block( array $attrs ): ?arra
 		$year      = $timestamp ? date_i18n( 'Y', $timestamp ) : '';
 	}
 
+	$cover = child_normalize_videogame_cover( (string) ( $attrs['coverUrl'] ?? '' ), (string) ( $attrs['coverFormat'] ?? '' ) );
+
 	return child_create_media_cover_grid_item(
 		[
 			'type'        => 'game',
 			'title'       => $title,
 			'meta'        => child_join_media_cover_grid_meta( [ $year, implode( ', ', array_slice( $platforms, 0, 3 ) ) ] ),
-			'coverUrl'    => (string) ( $attrs['coverUrl'] ?? '' ),
-			'coverFormat' => 'portrait' === ( $attrs['coverFormat'] ?? '' ) ? 'portrait' : 'landscape',
+			'coverUrl'    => $cover['url'],
+			'coverFormat' => $cover['format'],
 			'externalUrl' => (string) ( $attrs['shopUrl'] ?? '' ),
 			'igdbId'      => absint( $attrs['igdbId'] ?? 0 ),
 			// Keep legacy RAWG IDs readable for already-saved blocks.

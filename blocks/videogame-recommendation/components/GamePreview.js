@@ -1,6 +1,10 @@
 /* eslint-disable jsdoc/require-param-type */
 import { __ } from '@wordpress/i18n';
-import { getPlatformInfo, formatReleaseDate } from '../utils';
+import {
+	getPlatformInfo,
+	formatReleaseDate,
+	normalizeGameCover,
+} from '../utils';
 
 /**
  * GamePreview Component
@@ -36,24 +40,21 @@ export const GamePreview = ( {
 
 	const formattedDate = formatReleaseDate( releaseDate );
 	const coverLink = shopUrl?.trim();
-	const coverWidth = coverFormat === 'landscape' ? 1600 : 600;
-	const mediaClassName = `child-game-card__media child-game-card__media--${
-		coverFormat === 'landscape' ? 'landscape' : 'portrait'
-	}`;
-	const cardClassName = `child-game-card child-game-card--${
-		coverFormat === 'landscape' ? 'landscape' : 'portrait'
-	}`;
-	const coverImage = coverUrl ? (
+	const cover = normalizeGameCover( coverUrl, coverFormat );
+	const coverWidth = cover.format === 'landscape' ? 1600 : 600;
+	const mediaClassName = `child-game-card__media child-game-card__media--${ cover.format }`;
+	const cardClassName = `child-game-card child-game-card--${ cover.format }`;
+	const coverImage = cover.url ? (
 		<img
 			className="child-game-card__cover"
-			src={ coverUrl }
+			src={ cover.url }
 			alt={ gameTitle }
 			loading="lazy"
 			width={ coverWidth }
 			height="900"
 		/>
 	) : null;
-	const cover = coverLink ? (
+	const coverElement = coverLink ? (
 		<a
 			className="child-game-card__cover-link"
 			href={ coverLink }
@@ -73,8 +74,8 @@ export const GamePreview = ( {
 			aria-label={ __( 'Videospiel', 'child' ) }
 		>
 			<div className={ mediaClassName }>
-				{ coverUrl ? (
-					cover
+				{ cover.url ? (
+					coverElement
 				) : (
 					<div
 						className="child-game-card__placeholder"

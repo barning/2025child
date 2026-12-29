@@ -607,6 +607,7 @@ if ( ! function_exists( 'esc_html__' ) ) {
 require_once dirname( __DIR__, 2 ) . '/inc/internet-time.php';
 require_once dirname( __DIR__, 2 ) . '/inc/notes.php';
 require_once dirname( __DIR__, 2 ) . '/inc/note-threads.php';
+require_once dirname( __DIR__, 2 ) . '/inc/videogame-cover.php';
 require_once dirname( __DIR__, 2 ) . '/inc/media-cover-grid-dedupe.php';
 require_once dirname( __DIR__, 2 ) . '/inc/media-cover-grid-normalizers.php';
 require_once dirname( __DIR__, 2 ) . '/inc/post-likes.php';

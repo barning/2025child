@@ -5,9 +5,9 @@
  * @package TwentyTwentyFiveChild
  */
 
-const CHILD_MEDIA_COVER_GRID_CACHE_KEY       = 'child_media_cover_grid_items_v3';
-const CHILD_MEDIA_COVER_GRID_STALE_CACHE_KEY = 'child_media_cover_grid_items_stale_v3';
-const CHILD_MEDIA_COVER_GRID_LOCK_OPTION     = 'child_media_cover_grid_rebuild_lock_v3';
+const CHILD_MEDIA_COVER_GRID_CACHE_KEY       = 'child_media_cover_grid_items_v4';
+const CHILD_MEDIA_COVER_GRID_STALE_CACHE_KEY = 'child_media_cover_grid_items_stale_v4';
+const CHILD_MEDIA_COVER_GRID_LOCK_OPTION     = 'child_media_cover_grid_rebuild_lock_v4';
 const CHILD_MEDIA_COVER_GRID_LOCK_TTL        = 60;
 
 /**
