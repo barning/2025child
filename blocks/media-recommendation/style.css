@@ -14,7 +14,7 @@
 	width: min(100%, clamp(160px, 65vw, 280px));
 	max-width: 100%;
 	border-radius: var(--wp--custom--radius--large);
-	background: #fff;
+	background: var(--wp--preset--color--base, #fff);
 	display: flex;
 	justify-content: center;
 }

@@ -14,7 +14,7 @@
 	display: block;
 	border-radius: var(--wp--custom--radius--large);
 	overflow: hidden;
-	background: #fff;
+	background: var(--wp--preset--color--base, #fff);
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

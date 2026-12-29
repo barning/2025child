@@ -1,0 +1,99 @@
+/**
+ * Dark mode.
+ *
+ * Follows the visitor's system setting (prefers-color-scheme) unless they
+ * picked a scheme with the colour scheme toggle block, which sets
+ * <html data-color-scheme="light|dark"> before the page paints.
+ *
+ * Dark values live in theme.json (settings.custom.dark) and replace the
+ * palette presets, so every block and global style that uses a preset
+ * colour adapts without its own dark rules.
+ */
+
+:root {
+	color-scheme: light dark;
+}
+
+:root[data-color-scheme="light"] {
+	color-scheme: light;
+}
+
+/* Same tokens twice: for the system setting and for the toggle. */
+@media (prefers-color-scheme: dark) {
+
+	:root:not([data-color-scheme="light"]) {
+		--wp--preset--color--base: var(--wp--custom--dark--color--base);
+		--wp--preset--color--contrast: var(--wp--custom--dark--color--contrast);
+		--wp--preset--color--accent-1: var(--wp--custom--dark--color--accent-1);
+		--wp--preset--color--accent-2: var(--wp--custom--dark--color--accent-2);
+		--wp--preset--color--accent-3: var(--wp--custom--dark--color--accent-3);
+		--wp--preset--color--accent-4: var(--wp--custom--dark--color--accent-4);
+		--wp--preset--color--accent-5: var(--wp--custom--dark--color--accent-5);
+		--child-dark-media-filter: var(--wp--custom--dark--media--filter);
+		--child-dark-avatar-filter: var(--wp--custom--dark--media--avatar-filter);
+	}
+}
+
+:root[data-color-scheme="dark"] {
+	color-scheme: dark;
+	--wp--preset--color--base: var(--wp--custom--dark--color--base);
+	--wp--preset--color--contrast: var(--wp--custom--dark--color--contrast);
+	--wp--preset--color--accent-1: var(--wp--custom--dark--color--accent-1);
+	--wp--preset--color--accent-2: var(--wp--custom--dark--color--accent-2);
+	--wp--preset--color--accent-3: var(--wp--custom--dark--color--accent-3);
+	--wp--preset--color--accent-4: var(--wp--custom--dark--color--accent-4);
+	--wp--preset--color--accent-5: var(--wp--custom--dark--color--accent-5);
+	--child-dark-media-filter: var(--wp--custom--dark--media--filter);
+	--child-dark-avatar-filter: var(--wp--custom--dark--media--avatar-filter);
+}
+
+/*
+ * Tone down photos, videos and embeds so they do not glare on a dark page.
+ * Zero specificity: a block's own filter (duotone, drop shadows) still wins.
+ * Add the class "child-no-dim" to a block to keep its media untouched.
+ */
+:where(
+	img,
+	video,
+	iframe,
+	.wp-block-cover__image-background,
+	.wp-block-cover__video-background
+):where(:not(
+	.emoji,
+	[src$=".svg"],
+	.wp-block-site-logo img,
+	.wp-block-social-links img,
+	.child-no-dim,
+	.child-no-dim *
+)) {
+	filter: var(--child-dark-media-filter, none);
+	transition: filter var(--wp--custom--transition--duration);
+}
+
+/* Full brightness while an image or its link is hovered or focused. */
+:where(a, figure, img, video, iframe):is(
+	:hover,
+	:focus-visible,
+	:focus-within
+) {
+	--child-dark-media-filter: none;
+}
+
+/* Avatar block style for the Video block (see inc/dark-mode.php). */
+.wp-block-video.is-style-avatar video {
+	border-radius: var(--wp--custom--radius--x-large);
+	filter: var(--child-dark-avatar-filter, none);
+}
+
+/* A dark variant video is playing: it needs no extra dimming. */
+.wp-block-video.is-style-avatar.is-dark-variant-active video {
+	border-radius: 0;
+	filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(img, video, iframe) {
+		transition: none;
+	}
+}

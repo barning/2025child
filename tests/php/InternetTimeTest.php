@@ -7,17 +7,6 @@
 
 use PHPUnit\Framework\TestCase;
 
-if ( ! function_exists( 'get_block_wrapper_attributes' ) ) {
-	function get_block_wrapper_attributes( array $extra = array() ): string {
-		$html = 'class="wp-block-child-internet-time"';
-		foreach ( $extra as $name => $value ) {
-			$html .= sprintf( ' %s="%s"', $name, esc_attr( (string) $value ) );
-		}
-
-		return $html;
-	}
-}
-
 final class InternetTimeTest extends TestCase {
 	private static $render;
 
