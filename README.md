@@ -26,6 +26,7 @@ A production-focused child theme for **Twenty Twenty-Five** that keeps customiza
 │   ├── post-likes.php
 │   ├── provider-http.php         # Shared bounded provider cache + HTTP validation.
 │   ├── rss-feed-footer.php
+│   ├── videogame-cover.php
 │   ├── videogame-recommendation.php
 │   └── visual-link-preview-async.php
 ├── functions.php                # Thin entrypoint (version constant + bootstrap include).

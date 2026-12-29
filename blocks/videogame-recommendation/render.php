@@ -14,8 +14,9 @@ return function ( $attributes ) {
 
 	$wrapper_attributes = get_block_wrapper_attributes();
 	$game_title         = $attributes['gameTitle'] ?? '';
-	$cover_url          = $attributes['coverUrl'] ?? '';
-	$cover_format       = 'portrait' === ( $attributes['coverFormat'] ?? '' ) ? 'portrait' : 'landscape';
+	$cover              = child_normalize_videogame_cover( (string) ( $attributes['coverUrl'] ?? '' ), (string) ( $attributes['coverFormat'] ?? '' ) );
+	$cover_url          = $cover['url'];
+	$cover_format       = $cover['format'];
 	$cover_width        = 'portrait' === $cover_format ? 600 : 1600;
 	$release_date       = $attributes['releaseDate'] ?? '';
 	$platforms          = $attributes['platforms'] ?? [];
