@@ -460,6 +460,7 @@ function child_handle_igdb_search_ajax(): void {
 			$release = ! empty( $game['first_release_date'] ) ? gmdate( 'Y-m-d', absint( $game['first_release_date'] ) ) : '';
 			$cover   = (string) ( $game['cover']['url'] ?? '' );
 			$cover   = 0 === strpos( $cover, '//' ) ? 'https:' . $cover : $cover;
+			$cover   = child_normalize_videogame_cover( $cover, 'portrait' )['url'];
 			$website = (string) ( $game['websites'][0]['url'] ?? '' );
 			return [
 				'id'               => $game['id'] ?? 0,
@@ -469,7 +470,7 @@ function child_handle_igdb_search_ajax(): void {
 				'released'         => $release,
 				'background_image' => $cover,
 				'cover_url'        => $cover_url ?: $cover,
-				'cover_format'     => $cover_format ?: 'landscape',
+				'cover_format'     => $cover_format ?: 'portrait',
 				'cover_variants'   => $steamgriddb_covers,
 				'slug'             => $game['slug'] ?? '',
 				'website'          => $website,

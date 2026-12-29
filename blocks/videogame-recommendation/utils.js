@@ -99,6 +99,36 @@ export const normalizeImageUrl = ( url ) => {
 };
 
 /**
+ * Correct the size and format of IGDB covers.
+ *
+ * IGDB covers are portrait, but older blocks saved the square 90px thumbnail
+ * as "landscape". Keep in sync with child_normalize_videogame_cover() in PHP.
+ *
+ * @param {string} url    - Cover URL
+ * @param {string} format - Saved cover format
+ * @return {Object} - { url: string, format: string }
+ */
+export const normalizeGameCover = ( url, format ) => {
+	const pattern =
+		/^(?:https?:)?\/\/images\.igdb\.com\/igdb\/image\/upload\/t_(?:thumb|cover_small|cover_big)(?:_2x)?\//i;
+
+	if ( pattern.test( url || '' ) ) {
+		return {
+			url: url.replace(
+				pattern,
+				'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/'
+			),
+			format: 'portrait',
+		};
+	}
+
+	return {
+		url: url || '',
+		format: format === 'portrait' ? 'portrait' : 'landscape',
+	};
+};
+
+/**
  * Transform API game data to block format
  * @param {Object} game - Raw game data from API
  * @return {Object} - Transformed game data
